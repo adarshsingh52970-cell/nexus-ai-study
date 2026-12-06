@@ -205,6 +205,7 @@ async def suggest_chapters(data: ChapterRequest):
         )
 
 
+
 @app.post("/api/generate")
 def generate(data: GenerateRequest):
     try:
@@ -218,7 +219,9 @@ def generate(data: GenerateRequest):
 
             if not transcript:
                 try:
-                    transcript = fetch_transcript(video_id, data.language)
+                    transcript = fetch_transcript(
+                        video_id, data.language
+                    )
                 except Exception as exc:
                     return JSONResponse({
                         "error": "YouTube transcript nahi mil saka.",
@@ -231,7 +234,6 @@ def generate(data: GenerateRequest):
                     "error": "Transcript bahut chhota hai."
                 }, status_code=422)
 
-            # Limit input to reduce processing time
             transcript = transcript[:24000]
 
         elif not data.topic.strip():
@@ -244,17 +246,19 @@ def generate(data: GenerateRequest):
         model = os.getenv("AI_MODEL", "qwen2.5:3b")
 
         if data.style == "complete":
-            length_instruction = (
-                "Create detailed but focused notes, approximately "
-                "700-1000 words."
-            )
-            max_tokens = 1800
+            length_instruction = """
+Create comprehensive, beginner-friendly notes of approximately
+2000-2800 words. Explain every important concept step by step.
+Do not use short bullets as a substitute for explanations.
+"""
+            max_tokens = 6000
         else:
-            length_instruction = (
-                "Create concise revision notes, approximately "
-                "350-500 words."
-            )
-            max_tokens = 950
+            length_instruction = """
+Create focused Quick Revision notes of approximately
+700-1000 words. Cover exactly 10 most important topics.
+Keep explanations short, clear and exam-oriented.
+"""
+            max_tokens = 3000
 
         lang = {
             "Hinglish": "Simple natural Hinglish in Roman script.",
@@ -279,37 +283,101 @@ Do not invent board predictions or page numbers.
 """
 
         prompt = f"""
-You are an experienced Indian school teacher.
+You are an expert Indian school teacher and textbook-level subject specialist.
 
-Board: {data.board}
-Class: {data.klass}
-Subject: {data.subject}
-Medium: {data.medium}
-Chapter: {source_label}
-Language: {lang}
+BOARD: {data.board}
+CLASS: {data.klass}
+SUBJECT: {data.subject}
+MEDIUM: {data.medium}
+CHAPTER: {source_label}
+LANGUAGE: {lang}
 
 {length_instruction}
 
-Create useful exam-ready notes using these sections:
+IMPORTANT TEACHING RULES:
+1. Assume the student is learning the chapter from the basics.
+2. Explain every important concept step by step in simple language.
+3. Explain WHY and HOW, not only WHAT.
+4. Define difficult words immediately.
+5. Use practical examples wherever useful.
+6. Never repeat the same explanation just to increase length.
+7. Use accurate syllabus-level information.
+8. Never invent textbook facts, reactions, formulas or exam predictions.
 
-1. Chapter overview
-2. Important definitions
-3. Concept explanations
-4. Important formulas, laws or reactions if relevant
-5. Solved examples if relevant
-6. Important exam points
-7. Common mistakes
-8. Five MCQs with answers
-9. Five short-answer questions
-10. Quick revision summary
+FORMULAS AND MATHEMATICS:
+- Write mathematical expressions using LaTeX.
+- Use \\( ... \\) for inline formulas.
+- Use \\[ ... \\] for separate equations.
+- Explain every symbol, variable and SI unit.
+- Explain when and how each formula is used.
+- Include derivations wherever relevant.
+- For chemical reactions, use correct chemical notation.
+- Include one solved numerical example wherever relevant.
 
-Use clear headings, bullet points and bold key terms.
-Avoid repetition and unnecessary explanations.
-Keep facts accurate and appropriate for the selected class.
+REQUIRED NOTES STRUCTURE:
 
+1. Chapter Introduction
+Explain what the chapter is about and why it matters.
+
+2. Learning Objectives
+List the important things the student should understand.
+
+3. Important Definitions
+Give clear definitions with simple explanations and examples.
+
+4. Detailed Concept Explanations
+Explain every important topic and subtopic step by step.
+Include examples and comparisons wherever helpful.
+
+5. Important Formulas, Laws and Reactions
+Explain formulas, symbols, units, conditions and applications.
+
+6. Solved Examples
+Show question, given information, formula, substitution,
+calculation and final answer wherever relevant.
+
+7. Important Exam Points
+Include important facts and concepts for revision.
+
+8. Common Mistakes
+Explain common student mistakes and how to avoid them.
+
+9. Multiple Choice Questions
+Create exactly 10 MCQs.
+Each MCQ must have four options (A, B, C, D).
+Give the correct answer and a short explanation.
+
+10. Subjective Questions
+Create exactly 10 questions.
+Include a balanced mixture of short-answer and long-answer questions.
+Provide clear, exam-ready model answers for all questions.
+
+11. Quick Revision
+Give exactly 10 most important topics from this chapter.
+Each topic should have a short, meaningful explanation.
+
+12. Final Chapter Summary
+Summarize the most important concepts for the exam.
+
+MODE INSTRUCTIONS:
+{length_instruction}
+
+For Complete Notes, explain topics thoroughly.
+For Quick Revision, keep the content concise and prioritize
+the 10 most important topics. Still include the question sections.
+
+FORMATTING:
+- Use proper Markdown headings.
+- Use bullet points for lists.
+- Bold important terms.
+- Keep paragraphs readable.
+- Do not write unnecessary filler.
+- Do not skip relevant concepts.
+
+SOURCE INSTRUCTIONS:
 {source_instruction}
 
-Return only Markdown notes.
+Return only the Markdown notes.
 """
 
         response = client.chat.completions.create(
@@ -353,7 +421,6 @@ Return only Markdown notes.
             "error": "Notes generate nahi ho paaye.",
             "detail": str(exc)[:500]
         }, status_code=500)
-
 
 def find_pdf_font():
     from reportlab.pdfbase import pdfmetrics
