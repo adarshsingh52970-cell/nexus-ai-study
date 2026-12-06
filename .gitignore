@@ -1,0 +1,10 @@
+.env
+venv/
+__pycache__/
+*.pyc
+
+*.log
+*_backup.py
+app_before_*.py
+backup_before_*/
+patch_chapters.py

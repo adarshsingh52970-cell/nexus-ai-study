@@ -1,0 +1,199 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f1">
+  <title>Notes Se Padho | AI Study Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="navbar">
+    <a href="/" class="brand">
+      <span class="brand-icon">N</span>
+      <span>NOTES <b>SE PADHO</b></span>
+    </a>
+    <div class="nav-right">
+      <span class="status"><i></i> AI STUDY ASSISTANT</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>✦</span> YOUR PERSONAL AI STUDY PARTNER</div>
+        <h1>Make learning<br>feel <span>effortless.</span></h1>
+        <p>Choose your class, pick a subject and turn any chapter into beautiful, easy-to-understand study notes.</p>
+        <div class="hero-points">
+          <span>✦ Smart notes</span>
+          <span>✦ Exam focused</span>
+          <span>✦ PDF download</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+        <div class="floating-book">📚</div>
+        <div class="float-chip chip-one">✦ Learn smarter</div>
+        <div class="float-chip chip-two">PDF ready ✓</div>
+        <div class="spark spark-one">✳</div>
+        <div class="spark spark-two">✦</div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">LET'S GET STARTED</span>
+          <h2>Your learning space</h2>
+          <p>Just three simple steps to create your notes.</p>
+        </div>
+        <div class="step-count"><span>01</span> / 03</div>
+      </div>
+
+      <div class="selection-grid">
+        <label class="field-card">
+          <span class="field-icon">🎓</span>
+          <span class="field-label">YOUR CLASS</span>
+          <select id="klass">
+            <option value="">Select class</option>
+            <option value="1">Class 1</option><option value="2">Class 2</option>
+            <option value="3">Class 3</option><option value="4">Class 4</option>
+            <option value="5">Class 5</option><option value="6">Class 6</option>
+            <option value="7">Class 7</option><option value="8">Class 8</option>
+            <option value="9">Class 9</option><option value="10">Class 10</option>
+            <option value="11">Class 11</option><option value="12" selected>Class 12</option>
+            <option value="College">College / Other</option>
+          </select>
+        </label>
+
+        <label class="field-card">
+          <span class="field-icon">🏫</span>
+          <span class="field-label">YOUR BOARD</span>
+          <select id="board">
+            <option>Bihar Board (BSEB)</option>
+            <option>CBSE</option>
+            <option>ICSE / ISC</option>
+            <option>UP Board</option>
+            <option>MP Board</option>
+            <option>Other State Board</option>
+            <option>College / University</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label class="field-card">
+          <span class="field-icon">📖</span>
+          <span class="field-label">YOUR SUBJECT</span>
+          <select id="subject">
+            <option value="">Select subject</option>
+            <option>Physics</option><option>Chemistry</option>
+            <option>Mathematics</option><option>Biology</option>
+            <option>English</option><option>Hindi</option>
+            <option>Computer Science</option><option>History</option>
+            <option>Geography</option><option>Political Science</option>
+            <option>Economics</option><option>Accountancy</option>
+            <option>Business Studies</option><option>Science</option>
+            <option>Social Science</option><option>Other</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="extra-fields">
+        <label class="simple-field">
+          <span>Medium</span>
+          <select id="medium">
+            <option>English Medium</option>
+            <option>Hindi Medium</option>
+          </select>
+        </label>
+        <label class="simple-field">
+          <span>Notes language</span>
+          <select id="language">
+            <option>Hinglish</option>
+            <option>English</option>
+            <option>Hindi</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="chapter-area">
+        <div class="chapter-heading">
+          <div>
+            <span class="section-kicker">STEP 02</span>
+            <h3>Choose your chapter</h3>
+            <p>Let AI suggest chapters for your class and subject.</p>
+          </div>
+          <button id="suggestBtn" class="outline-btn">✦ Suggest chapters</button>
+        </div>
+
+        <div class="chapter-results" id="chapterResults">
+          <div class="empty-state">
+            <div class="empty-icon">✧</div>
+            <b>Your chapters will appear here</b>
+            <span>Select your class, board and subject, then tap Suggest chapters.</span>
+          </div>
+        </div>
+        <input id="topic" type="text" placeholder="Or type a chapter / topic name manually..." class="topic-input">
+      </div>
+
+      <div class="generate-panel">
+        <div>
+          <span class="section-kicker">STEP 03</span>
+          <h3>Make your study notes</h3>
+          <p>Choose how detailed you want your notes to be.</p>
+        </div>
+        <div class="style-options">
+          <label><input type="radio" name="style" value="complete" checked><span>📚 Complete notes</span></label>
+          <label><input type="radio" name="style" value="quick"><span>⚡ Quick revision</span></label>
+        </div>
+        <button id="generateBtn" class="primary-btn"><span>✦</span> Generate my notes <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="video-section">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">ANOTHER WAY TO LEARN</span>
+          <h2>Learn from a video</h2>
+          <p>Turn a YouTube lesson into organized notes.</p>
+        </div>
+        <span class="video-icon">▶</span>
+      </div>
+      <label class="video-label">YOUTUBE VIDEO LINK</label>
+      <input id="videoUrl" class="topic-input" type="url" placeholder="Paste your YouTube video link here">
+      <label class="video-label">TRANSCRIPT (OPTIONAL)</label>
+      <textarea id="transcript" class="transcript-input" rows="4" placeholder="Paste the video's transcript here if available..."></textarea>
+      <button id="videoBtn" class="outline-btn">✦ Generate notes from video</button>
+    </section>
+
+    <section class="result-section" id="resultSection" hidden>
+      <div class="result-header">
+        <div>
+          <span class="section-kicker">YOUR NOTES ARE READY</span>
+          <h2 id="resultTitle">Study notes</h2>
+          <p id="resultSource"></p>
+        </div>
+        <button id="downloadBtn" class="primary-btn small-btn">↓ Download PDF</button>
+      </div>
+      <div id="notesOutput" class="notes-output"></div>
+    </section>
+
+    <div id="message" class="message" role="status"></div>
+  </main>
+
+  <footer>
+    <div class="footer-brand">NOTES SE PADHO <span>✦</span></div>
+    <p>Made for curious minds. Built for better learning.</p>
+    <p class="creator">Created with ♥ by <b>Adarsh</b></p>
+  </footer>
+
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>
