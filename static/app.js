@@ -1,4 +1,4 @@
-﻿const $ = (id) => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
 
 let selectedChapter = "";
 let latestNotes = "";
@@ -18,47 +18,110 @@ function escapeHTML(value) {
   })[char]);
 }
 
+function normalizeMath(text) {
+  return String(text)
+    .replace(/\\\\([()[\]])/g, "\\$1")
+    .replace(/\\\\_/g, "_")
+    .replace(/\\\\\[/g, "\\[")
+    .replace(/\\\\\]/g, "\\]");
+}
+
+function splitTableRow(line) {
+  let clean = line.trim().replace(/\\\|/g, "|");
+  clean = clean.replace(/^\|/, "").replace(/\|$/, "");
+  return clean.split("|").map(cell => cell.trim());
+}
+
+function isTableSeparator(line) {
+  return /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line);
+}
+
 function markdownToHTML(markdown) {
-  const lines = markdown.split(/\r?\n/);
+  const lines = normalizeMath(markdown).split(/\r?\n/);
   let output = "";
   let inList = false;
+  let listType = "";
 
-  for (const raw of lines) {
-    const line = raw.trim();
+  function closeList() {
+    if (inList) {
+      output += `</${listType}>`;
+      inList = false;
+      listType = "";
+    }
+  }
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
 
     if (!line) {
-      if (inList) {
-        output += "</ul>";
-        inList = false;
+      closeList();
+      continue;
+    }
+
+    // Markdown table: header followed by separator row
+    if (line.includes("|") && i + 1 < lines.length &&
+        isTableSeparator(lines[i + 1])) {
+      closeList();
+
+      const headers = splitTableRow(line);
+      output += '<div class="table-wrap"><table><thead><tr>';
+
+      headers.forEach(cell => {
+        output += `<th>${formatInline(cell)}</th>`;
+      });
+
+      output += '</tr></thead><tbody>';
+      i += 2;
+
+      while (i < lines.length && lines[i].trim().includes("|")) {
+        const cells = splitTableRow(lines[i]);
+        output += "<tr>";
+
+        for (let j = 0; j < headers.length; j++) {
+          output += `<td>${formatInline(cells[j] || "")}</td>`;
+        }
+
+        output += "</tr>";
+        i++;
       }
+
+      output += "</tbody></table></div>";
+      i--;
       continue;
     }
 
     if (line.startsWith("### ")) {
-      if (inList) { output += "</ul>"; inList = false; }
-      output += `<h3>${escapeHTML(line.slice(4))}</h3>`;
+      closeList();
+      output += `<h3>${formatInline(line.slice(4))}</h3>`;
     } else if (line.startsWith("## ")) {
-      if (inList) { output += "</ul>"; inList = false; }
-      output += `<h2>${escapeHTML(line.slice(3))}</h2>`;
+      closeList();
+      output += `<h2>${formatInline(line.slice(3))}</h2>`;
     } else if (line.startsWith("# ")) {
-      if (inList) { output += "</ul>"; inList = false; }
-      output += `<h1>${escapeHTML(line.slice(2))}</h1>`;
+      closeList();
+      output += `<h1>${formatInline(line.slice(2))}</h1>`;
     } else if (/^[-*]\s/.test(line)) {
-      if (!inList) {
+      if (!inList || listType !== "ul") {
+        closeList();
         output += "<ul>";
         inList = true;
+        listType = "ul";
       }
       output += `<li>${formatInline(line.slice(2))}</li>`;
     } else if (/^\d+\.\s/.test(line)) {
-      if (inList) { output += "</ul>"; inList = false; }
-      output += `<p>${formatInline(line)}</p>`;
+      if (!inList || listType !== "ol") {
+        closeList();
+        output += "<ol>";
+        inList = true;
+        listType = "ol";
+      }
+      output += `<li>${formatInline(line.replace(/^\d+\.\s*/, ""))}</li>`;
     } else {
-      if (inList) { output += "</ul>"; inList = false; }
+      closeList();
       output += `<p>${formatInline(line)}</p>`;
     }
   }
 
-  if (inList) output += "</ul>";
+  closeList();
   return output;
 }
 
@@ -235,6 +298,10 @@ async function generateNotes(mode = "chapter") {
       `${$("klass").value} · ${$("subject").value} · ${$("board").value}`;
 
     $("notesOutput").innerHTML = markdownToHTML(latestNotes);
+
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      await window.MathJax.typesetPromise([$("notesOutput")]);
+    }
     $("resultSection").hidden = false;
 
     $("resultSection").scrollIntoView({

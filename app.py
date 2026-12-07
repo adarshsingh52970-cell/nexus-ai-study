@@ -106,6 +106,66 @@ async def home(request: Request):
 
 
 BSEB_CLASS12_CHAPTERS = {
+    "physics": {
+        "book": "BSEB Class 12 Physics",
+        "chapters": [
+            "Electric Charges and Fields",
+            "Electrostatic Potential and Capacitance",
+            "Current Electricity",
+            "Moving Charges and Magnetism",
+            "Magnetism and Matter",
+            "Electromagnetic Induction",
+            "Alternating Current",
+            "Electromagnetic Waves",
+            "Ray Optics and Optical Instruments",
+            "Wave Optics",
+            "Dual Nature of Radiation and Matter",
+            "Atoms",
+            "Nuclei",
+            "Semiconductor Electronics",
+            "Communication Systems"
+        ]
+    },
+    "chemistry": {
+        "book": "BSEB Class 12 Chemistry",
+        "chapters": [
+            "The Solid State",
+            "Solutions",
+            "Electrochemistry",
+            "Chemical Kinetics",
+            "Surface Chemistry",
+            "General Principles and Processes of Isolation of Elements",
+            "The s-Block Elements",
+            "The p-Block Elements",
+            "The d- and f-Block Elements",
+            "Coordination Compounds",
+            "Haloalkanes and Haloarenes",
+            "Alcohols, Phenols and Ethers",
+            "Aldehydes, Ketones and Carboxylic Acids",
+            "Amines",
+            "Biomolecules",
+            "Polymers",
+            "Chemistry in Everyday Life"
+        ]
+    },
+    "mathematics": {
+        "book": "BSEB Class 12 Mathematics",
+        "chapters": [
+            "Relations and Functions",
+            "Inverse Trigonometric Functions",
+            "Matrices",
+            "Determinants",
+            "Continuity and Differentiability",
+            "Application of Derivatives",
+            "Integrals",
+            "Application of Integrals",
+            "Differential Equations",
+            "Vector Algebra",
+            "Three Dimensional Geometry",
+            "Linear Programming",
+            "Probability"
+        ]
+    },
     "english": {
         "book": "Rainbow Part-II",
         "chapters": [
@@ -133,34 +193,34 @@ BSEB_CLASS12_CHAPTERS = {
         ]
     },
     "hindi": {
-        "book": "दिगंत भाग-2",
+        "book": "à¤¦à¤¿à¤—à¤‚à¤¤ à¤­à¤¾à¤—-2",
         "chapters": [
-            "बातचीत",
-            "उसने कहा था",
-            "संपूर्ण क्रांति",
-            "अर्द्धनारीश्वर",
-            "रोज",
-            "एक लेख और एक पत्र",
-            "ओ सदानीरा",
-            "सिपाही की माँ",
-            "प्रगीत और समाज",
-            "जूठन",
-            "हँसते हुए मेरा अकेलापन",
-            "तिरिछ",
-            "शिक्षा",
-            "कड़बक",
-            "सूरदास के पद",
-            "तुलसीदास के पद",
-            "छप्पय",
-            "कवित्त",
-            "तुमुल कोलाहल कलह में",
-            "पुत्र वियोग",
-            "उषा",
-            "जन-जन का चेहरा एक",
-            "अधिनायक",
-            "प्यारे नन्हें बेटे को",
-            "हार-जीत",
-            "गाँव का घर"
+            "à¤¬à¤¾à¤¤à¤šà¥€à¤¤",
+            "à¤‰à¤¸à¤¨à¥‡ à¤•à¤¹à¤¾ à¤¥à¤¾",
+            "à¤¸à¤‚à¤ªà¥‚à¤°à¥à¤£ à¤•à¥à¤°à¤¾à¤‚à¤¤à¤¿",
+            "à¤…à¤°à¥à¤¦à¥à¤§à¤¨à¤¾à¤°à¥€à¤¶à¥à¤µà¤°",
+            "à¤°à¥‹à¤œ",
+            "à¤à¤• à¤²à¥‡à¤– à¤”à¤° à¤à¤• à¤ªà¤¤à¥à¤°",
+            "à¤“ à¤¸à¤¦à¤¾à¤¨à¥€à¤°à¤¾",
+            "à¤¸à¤¿à¤ªà¤¾à¤¹à¥€ à¤•à¥€ à¤®à¤¾à¤",
+            "à¤ªà¥à¤°à¤—à¥€à¤¤ à¤”à¤° à¤¸à¤®à¤¾à¤œ",
+            "à¤œà¥‚à¤ à¤¨",
+            "à¤¹à¤à¤¸à¤¤à¥‡ à¤¹à¥à¤ à¤®à¥‡à¤°à¤¾ à¤…à¤•à¥‡à¤²à¤¾à¤ªà¤¨",
+            "à¤¤à¤¿à¤°à¤¿à¤›",
+            "à¤¶à¤¿à¤•à¥à¤·à¤¾",
+            "à¤•à¤¡à¤¼à¤¬à¤•",
+            "à¤¸à¥‚à¤°à¤¦à¤¾à¤¸ à¤•à¥‡ à¤ªà¤¦",
+            "à¤¤à¥à¤²à¤¸à¥€à¤¦à¤¾à¤¸ à¤•à¥‡ à¤ªà¤¦",
+            "à¤›à¤ªà¥à¤ªà¤¯",
+            "à¤•à¤µà¤¿à¤¤à¥à¤¤",
+            "à¤¤à¥à¤®à¥à¤² à¤•à¥‹à¤²à¤¾à¤¹à¤² à¤•à¤²à¤¹ à¤®à¥‡à¤‚",
+            "à¤ªà¥à¤¤à¥à¤° à¤µà¤¿à¤¯à¥‹à¤—",
+            "à¤‰à¤·à¤¾",
+            "à¤œà¤¨-à¤œà¤¨ à¤•à¤¾ à¤šà¥‡à¤¹à¤°à¤¾ à¤à¤•",
+            "à¤…à¤§à¤¿à¤¨à¤¾à¤¯à¤•",
+            "à¤ªà¥à¤¯à¤¾à¤°à¥‡ à¤¨à¤¨à¥à¤¹à¥‡à¤‚ à¤¬à¥‡à¤Ÿà¥‡ à¤•à¥‹",
+            "à¤¹à¤¾à¤°-à¤œà¥€à¤¤",
+            "à¤—à¤¾à¤à¤µ à¤•à¤¾ à¤˜à¤°"
         ]
     }
 }
@@ -243,7 +303,7 @@ def generate(data: GenerateRequest):
             )
 
         client = get_client().with_options(timeout=300.0)
-        model = os.getenv("AI_MODEL", "qwen2.5:3b")
+        model = os.getenv("AI_MODEL", "qwen2.5:1.5b")
 
         if data.style == "complete":
             length_instruction = """
@@ -448,14 +508,14 @@ def find_pdf_font():
 async def download_pdf(data: PDFRequest):
     try:
         from reportlab.lib import colors
-        from reportlab.lib.enums import TA_LEFT, TA_CENTER
+        from reportlab.lib.enums import TA_LEFT
         from reportlab.lib.pagesizes import A4
         from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
         from reportlab.lib.units import mm
         from reportlab.platypus import (
-            SimpleDocTemplate, Paragraph, Spacer, HRFlowable
+            SimpleDocTemplate, Paragraph, Spacer, HRFlowable,
+            Table, TableStyle
         )
-        from reportlab.pdfbase.pdfmetrics import stringWidth
 
         buffer = io.BytesIO()
         font_name = find_pdf_font()
@@ -515,8 +575,136 @@ async def download_pdf(data: PDFRequest):
             spaceAfter=6
         )
 
+        cell_style = ParagraphStyle(
+            "TableCell",
+            parent=body_style,
+            fontSize=8,
+            leading=11,
+            spaceAfter=1
+        )
+
+        header_style = ParagraphStyle(
+            "TableHeader",
+            parent=cell_style,
+            textColor=colors.white,
+            fontName=font_name
+        )
+
+        def readable_math(value):
+            value = str(value)
+
+            value = re.sub(
+                r"\\\\([()\[\]])",
+                r"\\\1",
+                value
+            )
+
+            value = re.sub(
+                r"\\\\_",
+                "_",
+                value
+            )
+
+            value = re.sub(r"\\\(|\\\)|\\\[|\\\]", "", value)
+
+            value = value.replace("$$", "").replace("$", "")
+
+            value = re.sub(
+                r"\\(?:text|mathrm|mathbf|operatorname)\{([^{}]*)\}",
+                r"\1",
+                value
+            )
+
+            value = re.sub(
+                r"\\frac\{([^{}]*)\}\{([^{}]*)\}",
+                r"(\1)/(\2)",
+                value
+            )
+
+            replacements = {
+                r"\times": "Ã—",
+                r"\cdot": "Â·",
+                r"\div": "Ã·",
+                r"\pm": "Â±",
+                r"\neq": "â‰ ",
+                r"\leq": "â‰¤",
+                r"\geq": "â‰¥",
+                r"\approx": "â‰ˆ",
+                r"\rightarrow": "â†’",
+                r"\Rightarrow": "â‡’",
+                r"\alpha": "Î±",
+                r"\beta": "Î²",
+                r"\gamma": "Î³",
+                r"\theta": "Î¸",
+                r"\lambda": "Î»",
+                r"\mu": "Î¼",
+                r"\pi": "Ï€",
+                r"\sigma": "Ïƒ",
+                r"\Delta": "Î”",
+                r"\Omega": "Î©",
+                r"\infty": "âˆž",
+                r"\sqrt": "âˆš",
+                r"\degree": "Â°"
+            }
+
+            for old, new in replacements.items():
+                value = value.replace(old, new)
+
+            value = re.sub(r"\\([a-zA-Z]+)", r"\1", value)
+            value = value.replace("{", "").replace("}", "")
+            value = value.replace(r"\_", "_")
+            value = value.replace(r"\,", " ")
+            value = value.replace(r"\;", " ")
+
+            return value.strip()
+
+        def make_paragraph(text, style):
+            text = readable_math(text)
+            text = html.escape(text)
+
+            text = re.sub(
+                r"\*\*(.+?)\*\*",
+                r"<b>\1</b>",
+                text
+            )
+
+            text = re.sub(
+                r"(?<!\*)\*([^*]+)\*(?!\*)",
+                r"<i>\1</i>",
+                text
+            )
+
+            text = re.sub(
+                r"`(.+?)`",
+                r"<font name='Courier'>\1</font>",
+                text
+            )
+
+            return Paragraph(text, style)
+
+        def split_table_row(line):
+            line = line.strip()
+            line = line.replace(r"\|", "|")
+
+            if line.startswith("|"):
+                line = line[1:]
+
+            if line.endswith("|"):
+                line = line[:-1]
+
+            return [cell.strip() for cell in line.split("|")]
+
+        def is_separator(line):
+            return bool(re.match(
+                r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$",
+                line
+            ))
+
         story = [
-            Paragraph(html.escape(data.title[:150]), title_style),
+            Paragraph(
+                html.escape(data.title[:150]),
+                title_style
+            ),
             HRFlowable(
                 width="100%",
                 thickness=1.2,
@@ -525,51 +713,125 @@ async def download_pdf(data: PDFRequest):
             )
         ]
 
-        for raw_line in data.notes.splitlines():
-            line = raw_line.strip()
+        lines = data.notes.splitlines()
+        i = 0
+
+        while i < len(lines):
+            line = lines[i].strip()
 
             if not line:
                 story.append(Spacer(1, 3))
+                i += 1
                 continue
 
             if line.startswith("# "):
-                story.append(Paragraph(
-                    html.escape(line[2:]), title_style
-                ))
+                story.append(make_paragraph(line[2:], title_style))
+                i += 1
                 continue
 
             if line.startswith("## "):
-                story.append(Paragraph(
-                    html.escape(line[3:]), heading_style
-                ))
+                story.append(make_paragraph(line[3:], heading_style))
+                i += 1
                 continue
 
             if line.startswith("### "):
-                story.append(Paragraph(
-                    html.escape(line[4:]), subheading_style
-                ))
+                story.append(make_paragraph(line[4:], subheading_style))
+                i += 1
                 continue
 
-            line = html.escape(line)
+            # Detect both standard Markdown tables and pipe-separated rows.
+            if line.count("|") >= 2:
+                rows = []
+                has_header = False
 
-            line = re.sub(
-                r"\*\*(.+?)\*\*",
-                r"<b>\1</b>",
-                line
-            )
-            line = re.sub(
-                r"\*(.+?)\*",
-                r"<i>\1</i>",
-                line
-            )
+                while i < len(lines) and lines[i].strip().count("|") >= 2:
+                    current = lines[i].strip()
 
-            if line.startswith(("- ", "* ", "• ")):
-                line = "&#8226;&nbsp;&nbsp;" + line[2:]
+                    if is_separator(current):
+                        has_header = True
+                        i += 1
+                        continue
+
+                    rows.append(split_table_row(current))
+                    i += 1
+
+                if rows:
+                    column_count = max(len(row) for row in rows)
+
+                    table_data = []
+
+                    for row_index, row in enumerate(rows):
+                        row += [""] * (column_count - len(row))
+
+                        style = (
+                            header_style
+                            if has_header and row_index == 0
+                            else cell_style
+                        )
+
+                        table_data.append([
+                            make_paragraph(cell, style)
+                            for cell in row
+                        ])
+
+                    widths = [
+                        doc.width / column_count
+                    ] * column_count
+
+                    table = Table(
+                        table_data,
+                        colWidths=widths,
+                        repeatRows=1 if has_header else 0,
+                        hAlign="LEFT",
+                        splitByRow=1
+                    )
+
+                    commands = [
+                        ("GRID", (0, 0), (-1, -1), 0.4,
+                         colors.HexColor("#E7C5AE")),
+                        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                        ("LEFTPADDING", (0, 0), (-1, -1), 6),
+                        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+                        ("TOPPADDING", (0, 0), (-1, -1), 6),
+                        ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                    ]
+
+                    if has_header:
+                        commands.append((
+                            "BACKGROUND",
+                            (0, 0), (-1, 0),
+                            colors.HexColor("#C45C20")
+                        ))
+
+                    table.setStyle(TableStyle(commands))
+                    story.append(table)
+                    story.append(Spacer(1, 8))
+
+                continue
+
+            if line.startswith(("- ", "* ", "â€¢ ")):
+                story.append(Paragraph(
+                    "&#8226;&nbsp;&nbsp;" +
+                    make_paragraph(line[2:], body_style).text,
+                    body_style
+                ))
+                i += 1
+                continue
 
             if re.match(r"^\d+\.\s", line):
-                line = line.replace(". ", ".&nbsp;&nbsp;", 1)
+                line = re.sub(r"^\d+\.\s*", "", line)
 
-            story.append(Paragraph(line, body_style))
+                story.append(Paragraph(
+                    "&#8226;&nbsp;&nbsp;" +
+                    make_paragraph(line, body_style).text,
+                    body_style
+                ))
+
+                i += 1
+                continue
+
+            story.append(make_paragraph(line, body_style))
+            i += 1
 
         def add_page(canvas, document):
             canvas.saveState()
@@ -590,8 +852,11 @@ async def download_pdf(data: PDFRequest):
         )
 
         buffer.seek(0)
+
         filename = re.sub(
-            r"[^A-Za-z0-9_-]+", "_", data.title
+            r"[^A-Za-z0-9_-]+",
+            "_",
+            data.title
         ).strip("_")[:60] or "study_notes"
 
         return StreamingResponse(
@@ -611,6 +876,7 @@ async def download_pdf(data: PDFRequest):
             },
             status_code=500
         )
+
     except Exception as exc:
         return JSONResponse(
             {

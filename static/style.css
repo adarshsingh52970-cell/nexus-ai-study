@@ -471,3 +471,82 @@ body.dark .notes-output h1, body.dark .notes-output h2 { color: #ffa568; }
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* FIX: Readable dropdown options */
+.field-card select,
+.simple-field select {
+    color: var(--text) !important;
+    cursor: pointer;
+}
+
+.field-card select option,
+.simple-field select option {
+    background-color: #fff7ef !important;
+    color: #382419 !important;
+    font-weight: 600;
+}
+
+.field-card select option:checked,
+.simple-field select option:checked {
+    background-color: #f5c49f !important;
+    color: #54270f !important;
+}
+
+/* Improve dropdown focus */
+.field-card select:focus,
+.simple-field select:focus {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+body.dark .field-card select option,
+body.dark .simple-field select option {
+    background-color: #30231b !important;
+    color: #fff2e7 !important;
+}
+
+
+/* SUBJECT AND OTHER DROPDOWN REDESIGN */
+.field-card select,
+.simple-field select {
+    color-scheme: light;
+    background: #fff8f1 !important;
+    color: #422719 !important;
+    border: 1px solid #edc4a4 !important;
+    border-radius: 12px;
+    padding: 12px 14px;
+    min-height: 46px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.field-card select:hover,
+.simple-field select:hover {
+    border-color: var(--orange) !important;
+    box-shadow: 0 4px 15px #ed8b4325;
+}
+
+.field-card select:focus,
+.simple-field select:focus {
+    outline: 2px solid var(--orange) !important;
+    outline-offset: 2px;
+}
+
+.field-card select option,
+.simple-field select option {
+    background: #fff8f1;
+    color: #422719;
+    padding: 12px;
+    font-weight: 600;
+}
+
+body.dark .field-card select,
+body.dark .simple-field select {
+    color-scheme: dark;
+    background: #30231b !important;
+    color: #fff2e7 !important;
+}
+
