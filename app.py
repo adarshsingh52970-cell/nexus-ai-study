@@ -16,6 +16,21 @@ from openai import OpenAI
 load_dotenv()
 
 app = FastAPI(title="NOTES SE PADHO")
+@app.get("/sitemap.xml", include_in_schema=False)
+async def sitemap():
+    xml_content = """<?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <url>
+            <loc>https://nexus-ai-study-mj4i.onrender.com/</loc>
+            <changefreq>weekly</changefreq>
+            <priority>1.0</priority>
+        </url>
+    </urlset>
+    """
+    return HTMLResponse(
+        content=xml_content,
+        media_type="application/xml"
+    )
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
 
